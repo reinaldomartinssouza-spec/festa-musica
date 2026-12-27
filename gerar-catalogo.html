@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Gerar catálogo</title>
+<p id="st">Lendo...</p><div id="p"></div><pre id="o"></pre>
+<script>
+const L={F:'PLxFfose56AjeiCZ9CbR45uC43RjhMphd6',S:'PL0ao6cotJFFUgKFlnkidAO7S5pWXQtiLB',M:'PL1Y6V8MUlDe7g8Zg72yz5N0AZMU7H7JBL',P:'PLxFfose56Ajc-S7tKiy5O3bjkn87Q8_eE',R:'PL_bKAgO9uCN2XT_2uqn6EjIRhdU_i3-o0',A:'PLJn4hP4ODKFzEXV7-g-Ch1Buq8u7_gj9c',B:'PLJn4hP4ODKFw4hfMqtO-s_35UtS-IghWY',I:'PLBB13F295B0C02A30'};
+const st=document.getElementById('st'),out=document.getElementById('o'),only=location.hash.slice(1),MAX=45;let pl,cued;
+const limpa=t=>t.replace(/\s*[\(\[][^\)\]]*(clipe|oficial|official|video|vídeo|ao vivo|dvd|lyric|hd|remaster|audio|áudio|live|visualizer)[^\)\]]*[\)\]]/gi,'').replace(/[#|｜].*$/,'').replace(/\s+/g,' ').trim().slice(0,58);
+const ids=l=>new Promise(ok=>{const t=setTimeout(()=>ok(pl.getPlaylist()||[]),15000);cued=()=>{clearTimeout(t);setTimeout(()=>ok(pl.getPlaylist()||[]),700)};pl.cuePlaylist({list:l,listType:'playlist'})});
+window.onYouTubeIframeAPIReady=()=>{pl=new YT.Player('p',{events:{onReady:go,onStateChange:e=>{if(e.data===5)cued?.()}}})};
+async function go(){const seen=new Set();for(const k in L){if(only&&!only.includes(k))continue;st.textContent='Lendo '+k;const a=(await ids(L[k])).filter(i=>!seen.has(i)).slice(0,60);const r=[];
+ for(let i=0;i<a.length&&r.length<MAX;i+=8){(await Promise.all(a.slice(i,i+8).map(async id=>{try{const d=await(await fetch('https://noembed.com/embed?url='+encodeURIComponent('https://www.youtube.com/watch?v='+id))).json();return d.title&&d.html?[id,limpa(d.title),d.author_name||'']:null}catch{return null}}))).forEach(x=>{if(x&&r.length<MAX&&!seen.has(x[0])){seen.add(x[0]);r.push(x)}})}
+ out.textContent+='='+k+' '+r.length+'\n'+r.map(([i,t,a])=>i+'|'+t+(t.includes(' - ')?'':'|'+a.replace(/VEVO$| - Topic$/,''))).join('\n')+'\n'}st.textContent='PRONTO'}
+const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s);
+</script></html>
