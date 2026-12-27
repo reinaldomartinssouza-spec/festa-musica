@@ -56,13 +56,16 @@ nav button[aria-pressed=true],#k-m[aria-pressed=true],#k-y[aria-pressed=true]{ba
 #print{display:none}
 </style>
 <header><h1>De quem é a música?</h1>
-<nav><button id="n-qr">QR code</button><button id="n-lpl">Música da festa</button><button id="n-br">Brincadeira</button></nav><nav id="sub"><button id="n-jogo">Jogar</button><button id="n-lista">Convidados</button><button id="n-placar">Placar</button></nav></header>
+<nav><button id="n-mus">Músicas</button><button id="n-lpl">Fila</button><button id="n-br">Brincadeira</button><button id="n-qr">QR code</button></nav><nav id="sub"><button id="n-jogo">Jogar</button><button id="n-lista">Convidados</button><button id="n-placar">Placar</button></nav></header>
 <main>
 <div id="fileWarn" class="warn" hidden>Este arquivo está aberto só neste aparelho. Para o QR code funcionar nos outros celulares, o app precisa estar publicado na internet.</div>
+<div id="player" class="panel" hidden style="margin-bottom:18px;background:#fff"><p id="pnow" role="status" style="font-weight:700;margin-top:0"></p><p id="pnext2"></p><div class="row"><button id="pnext" hidden>Próxima</button><button id="pstop" hidden>Parar</button></div> <div id="ybox" hidden style="aspect-ratio:16/9;max-width:480px;border-radius:16px;overflow:hidden;background:#1b1416;margin:14px 0 0"><div id="yp"></div></div><style>#ybox iframe{width:100%;height:100%;border:0;display:block}</style></div>
+<section id="v-mus" hidden><div class="panel"><label for="mq" style="margin-top:0">Buscar música ou cantor</label><input id="mq" type="search" placeholder="Ex.: Evidências, Raça Negra" enterkeyhint="search" autocomplete="off">
+ <div class="row lists" id="mchips" style="margin-top:14px"></div><p id="mst" role="status"></p><ul class="list" id="mlist"></ul></div></section>
 <section id="v-qr">
- <div id="print"><h1>De quem é a música?</h1><p>Aponte a câmera, vote nas listas da festa e escolha sua música secreta!</p></div>
+ <div id="print"><h1>De quem é a música?</h1><p>Aponte a câmera, peça músicas e escolha sua música secreta!</p></div>
  <div id="qrwrap"><div id="qr"></div>
- <div id="side"><h2>Aponte a câmera e escolha as músicas</h2><p>Vote nas listas da festa e escolha sua música secreta para a brincadeira.</p>
+ <div id="side"><h2>Aponte a câmera e escolha as músicas</h2><p>Peça músicas para a fila e escolha sua música secreta para a brincadeira.</p>
  <p class="big" style="font-size:64px;color:var(--pink)" id="count">0</p><p id="countT"></p><div id="names"></div>
  <p id="net" role="status"></p>
  <div class="row"><button id="copy">Copiar link</button><button id="prt">Imprimir QR code</button></div></div></div>
@@ -82,15 +85,15 @@ nav button[aria-pressed=true],#k-m[aria-pressed=true],#k-y[aria-pressed=true]{ba
  <div class="row" style="margin-top:14px"><button id="rm">Mostrar a música</button><button id="rd">Revelar o dono</button></div>
  <div id="guess" hidden><p><b>Quem acertou?</b> Cada acerto vale R$ 50.</p><div class="row" id="gl"></div></div></div></div>
  <p style="margin-top:26px"><button id="mix">Embaralhar a ordem</button></p></div></section>
-<section id="v-lpl" hidden><div class="panel"><h2>Música da festa</h2><p>Os pedidos tocam inteiros, por ordem de chegada. Quando a fila acaba, entram as listas votadas até chegar um novo pedido.</p>
- <div class="row"><button class="go" id="pall" style="font-size:20px;min-height:56px">Tocar a festa</button><button id="pnext" hidden>Próxima</button><button id="pstop" hidden>Parar</button></div><p id="pnow" role="status" style="font-weight:700"></p><p id="pnext2"></p>
- <div id="ybox" hidden style="aspect-ratio:16/9;max-width:640px;border-radius:16px;overflow:hidden;background:#1b1416;margin:14px 0"><div id="yp"></div></div><style>#ybox iframe{width:100%;height:100%;border:0;display:block}</style>
- <h2 style="margin-top:26px">Fila de pedidos</h2><p id="qmiss" style="font-weight:700;color:var(--pink)"></p><ul class="list" id="pls"></ul><p id="plempty">Nenhum pedido na fila. Mostre o QR code para os convidados pedirem.</p>
+<section id="v-lpl" hidden><div class="panel"><h2>Fila da festa</h2><p>Os pedidos tocam inteiros, por ordem de chegada. Quando a fila acaba, entram as listas votadas até chegar um novo pedido.</p>
+ <div class="row"><button class="go" id="pall" style="font-size:20px;min-height:56px">Tocar a festa</button></div>
+
+ <h2 style="margin-top:26px">Fila de pedidos</h2><ul class="list" id="pls"></ul><p id="plempty">Nenhum pedido na fila. Escolha em Músicas ou mostre o QR code para os convidados.</p>
  <details id="dbox" hidden><summary style="font-weight:700;cursor:pointer;padding:10px 0">Já tocaram</summary><ul class="list" id="dls"></ul></details>
  <h2 style="margin-top:26px;font-size:22px">Quando a fila acabar</h2><p>Tocam as listas mais votadas. Os convidados votam pelo QR code. Toque para votar também.</p><div class="row lists" id="hls"></div>
  <ul class="list" id="xls"></ul>
  <form id="yf"><label for="yq">Adicionar vídeo ou playlist do YouTube</label><div class="row" style="flex-wrap:nowrap"><input id="yq" type="search" placeholder="Cole o link" style="flex:1"><button>Adicionar</button></div></form><p id="ys" role="status"></p>
- <details style="margin-top:22px"><summary style="font-weight:700;cursor:pointer;padding:10px 0">Achar pedidos no YouTube sozinho</summary><p>Com uma chave gratuita da YouTube Data API, o app encontra a versão inteira de cada música pedida, até 100 buscas novas por dia. Sem a chave, cole o link em cada pedido. A chave fica salva só neste aparelho.</p>
+ <details style="margin-top:22px"><summary style="font-weight:700;cursor:pointer;padding:10px 0">Tocar qualquer música inteira (opcional)</summary><p>As músicas da tela inicial já tocam inteiras. Com uma chave gratuita da YouTube Data API, as outras também tocam, até 100 músicas novas por dia. A chave fica salva só neste aparelho.</p>
  <form id="kf"><label for="kq">Chave da YouTube Data API</label><div class="row" style="flex-wrap:nowrap"><input id="kq" type="password" autocomplete="off" style="flex:1"><button>Salvar</button></div></form><p id="ks" role="status"></p></details></div></section>
 <section id="v-placar" hidden><div class="panel"><h2>Placar</h2><p>Dinheiro de mentira para gastar no leilão.</p><ul class="list" id="rank"></ul></div></section>
 </main></div>
@@ -98,16 +101,16 @@ nav button[aria-pressed=true],#k-m[aria-pressed=true],#k-y[aria-pressed=true]{ba
 <div id="guest" hidden><main style="max-width:560px">
 <h1>De quem é a música?</h1>
 <label for="gn">Seu nome</label><input id="gn" maxlength="30" autocomplete="given-name">
-<nav><button id="t-s" aria-pressed="true">Brincadeira</button><button id="t-p" aria-pressed="false">Música da festa</button></nav>
-<div id="g-pl" hidden><h2 style="margin-top:26px">Peça uma música</h2><p>Seu pedido entra na fila e toca inteiro, por ordem de chegada. Até 5 por pessoa.</p>
-<ul class="list" id="mine"></ul>
-<div class="row" style="margin-top:14px"><button id="k-m" aria-pressed="true">Buscar</button><button id="k-y" aria-pressed="false">Colar link do YouTube</button></div>
-<form id="pf"><label for="pq" id="pql">Nome da música ou cantor</label><div class="row" style="flex-wrap:nowrap"><input id="pq" type="search" enterkeyhint="search" style="flex:1"><button class="go" id="pgo">Buscar</button></div></form>
-<p id="ps" role="status" style="position:sticky;bottom:8px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px"></p><ul class="list" id="pr"></ul>
+<nav><button id="t-p" aria-pressed="true">Músicas</button><button id="t-s" aria-pressed="false">Brincadeira</button></nav>
+<div id="g-pl"><form id="pf"><label for="pq">Buscar música ou cantor</label><input id="pq" type="search" placeholder="Ex.: Evidências, Raça Negra" enterkeyhint="search" autocomplete="off"></form>
+<div class="row lists" id="gchips" style="margin-top:14px"></div>
+<div id="mybox" class="panel" style="margin-top:16px" hidden><b>Meus pedidos na fila</b><ul class="list" id="mine"></ul></div>
+<p id="gst" role="status"></p><ul class="list" id="pr"></ul>
+<p id="ps" role="status" style="position:sticky;bottom:8px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px"></p>
 <h2 style="margin-top:26px">Vote nas listas</h2><p>Elas tocam quando não há pedidos na fila.</p>
 <div class="row lists" id="gls"></div>
 </div>
-<div id="g-sec"><div id="g-form"><h2 style="margin-top:18px">Sua música secreta</h2><p>Escolha uma que tenha a sua cara. No jogo, tocam 30 segundos e todos vão tentar descobrir de quem ela é.</p>
+<div id="g-sec" hidden><div id="g-form"><h2 style="margin-top:18px">Sua música secreta</h2><p>Escolha uma que tenha a sua cara. No jogo, tocam 30 segundos e todos vão tentar descobrir de quem ela é.</p>
 <form id="gf"><label for="gq">Procure a música</label><div class="row" style="flex-wrap:nowrap"><input id="gq" type="search" placeholder="Nome da música ou cantor" enterkeyhint="search" style="flex:1"><button class="go">Buscar</button></div></form>
 <p id="gs" role="status"></p><ul class="list" id="gr"></ul></div>
 <div id="g-ok" hidden style="text-align:center;padding-top:26px"><div class="disc"><div class="lab" id="gl2">✓</div></div><h2 style="margin-top:22px">Música enviada!</h2><p id="gi"></p><p><b>Não conte para ninguém.</b></p><button id="again"></button></div></div>
@@ -2422,6 +2425,7 @@ var qrcode = function() {
   (*! ieee754. BSD-3-Clause License. Feross Aboukhadijeh <https://feross.org/opensource> *)
 */
 </script>
+<script src="catalogo.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),h=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
@@ -2453,7 +2457,21 @@ const safe=u=>/^https:\/\/[^"'()\\\s]+$/.test(u||'')?u:'';
 const audio=new Audio();
 const ytId=u=>{try{const x=new URL(/^https?:/.test(u=u.trim())?u:'https://'+u);if(!/(^|\.)(youtube\.com|youtu\.be)$/.test(x.hostname))return null;
  const id=x.hostname.endsWith('youtu.be')?x.pathname.slice(1,12):x.pathname==='/playlist'?x.searchParams.get('list'):x.searchParams.get('v')||(/^\/(?:shorts|live|embed)\/([\w-]{11})/.exec(x.pathname)||[])[1];return okY(id)?id:null}catch{return null}};
-const LISTAS=[['PLxFfose56AjeiCZ9CbR45uC43RjhMphd6','Mistura de festa'],['PL0ao6cotJFFUgKFlnkidAO7S5pWXQtiLB','Sertanejo'],['PL1Y6V8MUlDe7g8Zg72yz5N0AZMU7H7JBL','Modão'],['PLxFfose56Ajc-S7tKiy5O3bjkn87Q8_eE','Pagode'],['PL_bKAgO9uCN2XT_2uqn6EjIRhdU_i3-o0','Forró e piseiro'],['PLJn4hP4ODKFzEXV7-g-Ch1Buq8u7_gj9c','Axé das antigas'],['PLJn4hP4ODKFw4hfMqtO-s_35UtS-IghWY','MPB'],['PLBB13F295B0C02A30','Flashback 70, 80 e 90']];
+const LISTAS=[['PLxFfose56AjeiCZ9CbR45uC43RjhMphd6','Mistura de festa'],['PL0ao6cotJFFUgKFlnkidAO7S5pWXQtiLB','Sertanejo'],['PLMjwKxlkmGEeGcEuqZBy08pgkc6JuFXHA','Modão'],['PLxFfose56Ajc-S7tKiy5O3bjkn87Q8_eE','Pagode'],['PL_bKAgO9uCN2XT_2uqn6EjIRhdU_i3-o0','Forró e piseiro'],['PL3fpyCS8n6g7-wp7prAhbVMeJgKAwgpOZ','MPB e pop rock'],['PLBB13F295B0C02A30','Flashback 70, 80 e 90']];
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const TODAS=CATALOGO.flatMap(([,l])=>l.map(([id,t,a])=>({it:{k:'y',id,t:t.slice(0,60),a:a.slice(0,40),c:'https://i.ytimg.com/vi/'+id+'/default.jpg'},a,n:norm(t+' '+a)})));
+function telaMusicas({q,chips,list,st,acoes}){let g=0,rq=0,tm;const porId=new Map(TODAS.map(x=>[x.it.id,x]));
+ const li=(it,a)=>h('li',{style:'flex-wrap:wrap'},cover(it.c),h('div',{style:'flex:1 1 130px'},h('b',{textContent:it.t}),h('small',{textContent:a||it.a})),h('span',{className:'row',style:'flex:none'},...acoes(it)));
+ const pinta=async(ja)=>{const t=norm(q.value),r=++rq;clearTimeout(tm);chips.hidden=!!t;st.textContent='';
+  if(!t){list.replaceChildren(...CATALOGO[g][1].map(x=>{const y=porId.get(x[0]);return li(y.it,y.a)}));return}
+  const w=t.split(' '),ac=TODAS.filter(x=>w.every(p=>x.n.includes(p))).slice(0,40);list.replaceChildren(...ac.map(x=>li(x.it,x.a)));
+  if(t.length<3)return;st.textContent='Buscando mais...';
+  tm=setTimeout(async()=>{try{const d=await deezer('search?limit=15&q='+encodeURIComponent(q.value.trim()));if(r!==rq)return;const v=new Set(ac.map(x=>norm(x.it.t))),l=(d.data||[]).filter(x=>x.preview&&!v.has(norm(x.title_short||x.title)));
+    st.textContent=ac.length||l.length?'':'Nada encontrado. Tente só o nome da música ou só o cantor.';
+    if(l.length)list.append(h('li',{},h('div',{},h('b',{textContent:'Mais resultados'}),h('small',{textContent:'Estas podem tocar só um trecho de 30 segundos.'}))),...l.map(x=>li(clean({k:'m',id:x.id,t:x.title,a:x.artist?.name,c:x.album?.cover_small}))))}
+   catch{if(r===rq)st.textContent=ac.length?'':'A busca falhou. Confira a internet e tente de novo.'}},ja?0:700)};
+ const ch=()=>chips.replaceChildren(...CATALOGO.map(([n],i)=>{const b=h('button',{type:'button',textContent:n});b.setAttribute('aria-pressed',i===g);b.onclick=()=>{g=i;ch();pinta()};return b}));
+ q.oninput=()=>pinta();q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();q.blur();pinta(true)}};ch();pinta();return pinta}
 const lista=(id,t)=>({k:'y',id,t,a:'Lista pronta',c:''});
 const okY=i=>typeof i==='string'&&/^[\w-]{11,60}$/.test(i),isList=i=>i.length>11;
 const ytItem=async id=>{let t=isList(id)?'Playlist do YouTube':'Vídeo do YouTube',a='YouTube';
@@ -2472,28 +2490,20 @@ function guest(code,extra){
  const done=()=>{const ok=!!me.id;$('g-form').hidden=ok;$('g-ok').hidden=!ok;$('again').textContent=extra?'Adicionar outra pessoa':'Trocar minha música';
   if(ok){$('gi').textContent=me.n+': '+me.t+', '+me.a;const c=safe(me.c);$('gl2').textContent=c?'':'✓';$('gl2').style.backgroundImage=c?`url("${c}")`:''}};
  $('gn').value=me.n||'';done();
- $('again').onclick=()=>{if(extra){me={g:rnd(12)};mine=[];drawMine();$('gn').value='';$('gq').value='';$('gr').replaceChildren();$('gs').textContent=''}$('g-form').hidden=false;$('g-ok').hidden=true};
+ $('again').onclick=()=>{if(extra){me={g:rnd(12)};mine=[];drawMine();pinta();$('gn').value='';$('gq').value='';$('gr').replaceChildren();$('gs').textContent=''}$('g-form').hidden=false;$('g-ok').hidden=true};
  const isL=x=>x.k==='y'&&isList(x.id);
  const tab=p=>{stop();$('g-pl').hidden=!p;$('g-sec').hidden=p;$('t-s').setAttribute('aria-pressed',!p);$('t-p').setAttribute('aria-pressed',p)};
  $('t-s').onclick=()=>tab(false);$('t-p').onclick=()=>tab(true);
- const LK='dequem-l-'+code;let mine=(!extra&&load(LK))||[],kind='m',preq=0,sending=false;
- const setK=k=>{stop();kind=k;$('k-m').setAttribute('aria-pressed',k==='m');$('k-y').setAttribute('aria-pressed',k==='y');$('pq').value='';$('pgo').textContent=k==='y'?'Pedir':'Buscar';$('pql').textContent=k==='y'?'Cole o link do vídeo ou da playlist':'Nome da música ou cantor';$('pr').replaceChildren();$('ps').textContent='';preq++};
- $('k-m').onclick=()=>setK('m');$('k-y').onclick=()=>setK('y');
+ const LK='dequem-l-'+code;let mine=(!extra&&load(LK))||[],sending=false;
  async function push(list,okText){if(sending)return false;const n=$('gn').value.trim();if(!n){$('ps').textContent='Escreva seu nome primeiro.';$('gn').focus();return false}
   sending=true;$('ps').textContent='Enviando...';
   try{await (await rede).envia('l',{v:1,l:list,g:me.g,n:n.slice(0,30),ts:Date.now()});mine=list;if(!extra)save(LK,mine);drawMine();$('ps').textContent=okText;return true}
   catch{$('ps').textContent='Não foi possível enviar. Tente de novo em alguns segundos.';return false}finally{sending=false}}
- function drawMine(){$('gls').replaceChildren(...LISTAS.map(([id,t])=>{const on=mine.some(x=>x.id===id),b=h('button',{type:'button',textContent:t});b.setAttribute('aria-pressed',on);b.onclick=()=>push(on?mine.filter(x=>x.id!==id):[...mine,lista(id,t)],on?'Voto retirado.':'Voto enviado!');return b}));
-  $('mine').replaceChildren(...mine.filter(x=>!LISTAS.some(l=>l[0]===x.id)).map(x=>{const b=h('button',{type:'button',textContent:'Tirar'});b.onclick=()=>push(mine.filter(y=>y!==x),'Pedido retirado.');return h('li',{},cover(x.c),h('div',{},h('b',{textContent:x.t}),h('small',{textContent:x.a})),b)}))}drawMine();
- $('pf').onsubmit=async e=>{e.preventDefault();const q=$('pq').value.trim();if(!q)return;
-  if(kind==='y'){const id=ytId(q);if(!id){$('ps').textContent='Este link não parece ser do YouTube.';return}if(mine.some(y=>y.id===id)){$('ps').textContent='Você já pediu essa.';return}if(mine.filter(x=>!isL(x)).length>4){$('ps').textContent='Você já pediu 5. Tire uma para trocar.';return}
-   $('ps').textContent='Enviando...';const it=await ytItem(id);if(await push([...mine,it],'Pedido enviado!'))$('pq').value='';return}stop();const r=++preq,k=kind;$('pq').blur();$('ps').textContent='Buscando...';$('pr').replaceChildren();
-  try{const d=await deezer('search?limit=15&q='+encodeURIComponent(q));if(r!==preq)return;const l=(d.data||[]).filter(x=>x.title);
-   $('ps').textContent=l.length?'Toque em Pedir para mandar.':'Nada encontrado. Tente outras palavras.';$('pr').replaceChildren(...l.map(x=>{
-    const it=clean({k,id:x.id,t:x.title,a:x.artist?.name,c:x.album?.cover_small}),c=h('button',{type:'button',className:'go',textContent:'Pedir'});
-    c.onclick=()=>{if(mine.some(y=>y.k===k&&y.id===it.id)){$('ps').textContent='Você já pediu essa.';return}if(mine.filter(x=>!isL(x)).length>4){$('ps').textContent='Você já pediu 5. Tire uma para trocar.';scrollTo({top:0,behavior:'smooth'});return}push([...mine,it],'Entrou na fila!').then(o=>{if(o){c.textContent='Enviada';c.disabled=true}})};
-    return h('li',{},cover(it.c),h('div',{},h('b',{textContent:it.t}),h('small',{textContent:it.a})),c)}))}
-  catch{if(r===preq)$('ps').textContent='A busca falhou. Confira a internet e tente de novo.'}};
+ function drawMine(){$('mybox').hidden=!mine.some(x=>!LISTAS.some(l=>l[0]===x.id));$('gls').replaceChildren(...LISTAS.map(([id,t])=>{const on=mine.some(x=>x.id===id),b=h('button',{type:'button',textContent:t});b.setAttribute('aria-pressed',on);b.onclick=()=>push(on?mine.filter(x=>x.id!==id):[...mine,lista(id,t)],on?'Voto retirado.':'Voto enviado!');return b}));
+  $('mine').replaceChildren(...mine.filter(x=>!LISTAS.some(l=>l[0]===x.id)).map(x=>{const b=h('button',{type:'button',textContent:'Tirar'});b.onclick=()=>push(mine.filter(y=>y!==x),'Pedido retirado.').then(()=>pinta());return h('li',{},cover(x.c),h('div',{},h('b',{textContent:x.t}),h('small',{textContent:x.a})),b)}))}drawMine();
+ $('pf').onsubmit=e=>e.preventDefault();
+ const pinta=telaMusicas({q:$('pq'),chips:$('gchips'),list:$('pr'),st:$('gst'),acoes:it=>{const tem=mine.some(y=>y.k===it.k&&y.id===it.id),b=h('button',{type:'button',className:'go',textContent:tem?'Na fila':'Pedir',disabled:tem});
+  b.onclick=async()=>{if(mine.filter(x=>!isL(x)).length>4){$('ps').textContent='Você já tem 5 pedidos. Tire um que já tocou para pedir outro.';scrollTo({top:0,behavior:'smooth'});return}b.disabled=true;if(await push([...mine,it],'Entrou na fila!'))b.textContent='Na fila';else b.disabled=false};return[b]}});
  let req=0;
  $('gf').onsubmit=async e=>{e.preventDefault();const q=$('gq').value.trim();if(!q)return;stop();const r=++req;$('gq').blur();$('gs').textContent='Buscando...';$('gr').replaceChildren();
   try{const d=await deezer('search?limit=15&q='+encodeURIComponent(q));if(r!==req)return;const l=(d.data||[]).filter(x=>x.preview);
@@ -2528,8 +2538,9 @@ function host(){
  const link=()=>location.href.split('#')[0]+'#c='+S.code;
  function qr(){const q=qrcode(0,'M');q.addData(link());q.make();$('qr').innerHTML=q.createSvgTag({cellSize:8,margin:16,scalable:true});$('extra').href=link()+'&extra'}
  $('fileWarn').hidden=/^https?:/.test(location.protocol);
- const tabs=['qr','lista','jogo','lpl','placar'];
- const show=t=>{tabs.forEach(x=>{$('v-'+x).hidden=x!==t;$('n-'+x).setAttribute('aria-pressed',x===t)});const br=['jogo','lista','placar'].includes(t);$('sub').hidden=!br;$('n-br').setAttribute('aria-pressed',br);
+ const tabs=['mus','qr','lista','jogo','lpl','placar'];
+ let aba='mus';const pl=()=>$('player').hidden=!['mus','lpl'].includes(aba)||!$('pnow').textContent;
+ const show=t=>{tabs.forEach(x=>{$('v-'+x).hidden=x!==t;$('n-'+x).setAttribute('aria-pressed',x===t)});const br=['jogo','lista','placar'].includes(t);$('sub').hidden=!br;$('n-br').setAttribute('aria-pressed',br);aba=t;pl();
   if(t==='jogo'){hold();prep()}else{halt();unhold()}};$('n-br').onclick=()=>show('jogo');
  tabs.forEach(t=>$('n-'+t).onclick=()=>show(t));
 
@@ -2548,19 +2559,17 @@ function host(){
  const isL=x=>x.k==='y'&&isList(x.id);
  function hostToggle(it){const L=S.lists.host??={n:'anfitrião',ts:0,l:[]},i=L.l.findIndex(x=>x.id===it.id);if(i<0){L.l.push(it);arrive(it)}else L.l.splice(i,1);delete S.hide['y'+it.id];keep();drawPl()}
  const fila=l=>l.filter(x=>!isL(x)&&!S.done[x.key]&&playing?.key!==x.key).sort((a,b)=>(S.arr[a.key]||0)-(S.arr[b.key]||0));
- function drawPl(){const l=items(),F=fila(l);$('plempty').hidden=F.length>0;const falta=key()?0:F.filter(x=>!full(x)).length;$('qmiss').textContent=falta?(falta===1?'1 pedido está':falta+' pedidos estão')+' sem link do YouTube e não vai tocar sozinho.'.replace('vai',falta===1?'vai':'vão').replace('sozinho',falta===1?'sozinho':'sozinhos'):'';$('pall').disabled=!l.length;
+ function drawPl(){const l=items(),F=fila(l);$('plempty').hidden=F.length>0;$('pall').disabled=!l.length;
   $('hls').replaceChildren(...LISTAS.map(([id,t])=>{const n=l.find(x=>x.id===id)?.who.length||0,b=h('button',{textContent:t+(n?' ('+n+')':'')});b.setAttribute('aria-pressed',!!S.lists.host?.l.some(x=>x.id===id));b.onclick=()=>hostToggle(lista(id,t));return b}));
   if($('v-lpl').querySelector('.list').parentNode.contains(document.activeElement)&&document.activeElement.closest('.list')&&document.activeElement.tagName==='INPUT')return;
-  const row=x=>{const pos=F.indexOf(x)+1,f=full(x),b=h('button',{textContent:S.done[x.key]?'Tocar de novo':'Tocar agora'}),up=h('button',{textContent:'Passar para a frente'}),z=h('button',{textContent:'Tirar'}),y=h('button',{textContent:f?'Trocar link':'Colar link'}),
-   a=h('a',{className:'btn',textContent:'Abrir',target:'_blank',rel:'noopener',style:'min-height:44px;padding:6px 14px;font-size:15px',href:f?(isList(f)?'https://www.youtube.com/playlist?list=':'https://www.youtube.com/watch?v=')+f:'https://www.youtube.com/results?search_query='+encodeURIComponent(x.t+' '+x.a)});
-   const st=playing?.key===x.key?'tocando':S.done[x.key]?'já tocou':isL(x)||f||key()?'':'falta o link do YouTube';
+  const row=x=>{const pos=F.indexOf(x)+1,f=full(x),b=h('button',{textContent:S.done[x.key]?'Tocar de novo':'Tocar agora'}),up=h('button',{textContent:'Passar para a frente'}),z=h('button',{textContent:'Tirar'}),
+   nada=0;
+   const st=playing?.key===x.key?'tocando':S.done[x.key]?'já tocou':isL(x)||f||key()?'':'trecho de 30 segundos';
    const li=h('li',{style:'flex-wrap:wrap'},pos?h('span',{className:'big',style:'font-size:26px;min-width:32px;text-align:center;color:var(--pink)',textContent:pos}):'',cover(x.c),h('div',{style:'flex:1 1 180px'},h('b',{textContent:x.t}),h('small',{textContent:[x.a,(isL(x)?'voto de ':'pedido de ')+x.who.join(', '),st].filter(Boolean).join(' · ')})));
-   const ask=()=>{if(li.querySelector('form'))return li.querySelector('form').remove();const i=h('input',{placeholder:'Cole aqui o link do YouTube',ariaLabel:'Link do YouTube'}),fm=h('form',{className:'row',style:'flex:1 1 100%'},h('small',{style:'flex:1 1 100%',textContent:'Toque em Abrir, copie o link do vídeo no YouTube e cole aqui.'}),h('div',{},i),h('button',{className:'go',textContent:'Salvar'}));
-    fm.onsubmit=e=>{e.preventDefault();const id=ytId(i.value);if(!id){i.value='';i.placeholder='Link inválido. Cole um link do YouTube';return}S.yt[x.key]=id;keep();i.blur();drawPl()};li.append(fm);i.focus()};
-   b.onclick=()=>{if(!f&&!key())return ask();errs=0;play(x)};y.onclick=ask;up.onclick=()=>{S.arr[x.key]=Math.min(...F.map(q=>S.arr[q.key]||0))-1;keep();drawPl()};z.onclick=()=>{S.hide[x.key]=1;keep();if(playing?.key===x.key)step();drawPl()};
-   li.append(h('span',{className:'row'},...(pos>1?[up]:[]),...(x.k==='m'?[b,a,y,z]:[b,a,z])));return li};
+   b.onclick=()=>{errs=0;play(x)};up.onclick=()=>{S.arr[x.key]=Math.min(...F.map(q=>S.arr[q.key]||0))-1;keep();drawPl()};z.onclick=()=>{S.hide[x.key]=1;keep();if(playing?.key===x.key)step();drawPl()};
+   li.append(h('span',{className:'row'},...(pos>1?[up]:[]),b,z));return li};
   $('pls').replaceChildren(...F.map(row));const X=l.filter(x=>isL(x)&&!LISTAS.some(q=>q[0]===x.id));$('xls').replaceChildren(...X.map(row));const D=l.filter(x=>!isL(x)&&S.done[x.key]&&playing?.key!==x.key);$('dbox').hidden=!D.length;$('dls').replaceChildren(...D.map(row));
-  const N=F.find(x=>full(x)||key()),L=l.filter(isL);$('pnext2').textContent=playing?(N?'A seguir: '+N.t+' ('+N.who.join(', ')+')':L.length?'A seguir: '+L[S.rot%L.length].t:''):''}
+  const N=F[0],L=l.filter(isL);$('pnext2').textContent=playing?(N?'A seguir: '+N.t+' ('+N.who.join(', ')+')':L.length?'A seguir: '+L[S.rot%L.length].t:''):''}
  function ytReady(){return ytr??=new Promise((ok,no)=>{const fail=()=>{clearTimeout(t);no(Error('yt'))},t=setTimeout(fail,15000);
   window.onYouTubeIframeAPIReady=()=>{ytp=new YT.Player('yp',{playerVars:{playsinline:1,rel:0},events:{onReady:()=>{clearTimeout(t);ok(ytp)},
    onStateChange:e=>{if(yk!==qk||!playing)return;if(e.data===0)return ended();
@@ -2572,18 +2581,23 @@ function host(){
  async function find(x){const f=full(x);if(f)return f;const k=key();if(!k)return null;
   const r=await fetch('https://www.googleapis.com/youtube/v3/search?part=id&type=video&videoEmbeddable=true&maxResults=1&regionCode=BR&q='+encodeURIComponent(x.t+' '+x.a)+'&key='+encodeURIComponent(k));
   if(!r.ok)throw Error('busca');const id=(await r.json()).items?.[0]?.id?.videoId;if(!okY(id))return null;S.yt[x.key]=id;keep();return id}
- function pick(){const l=items(),L=l.filter(isL),M=fila(l).filter(x=>full(x)||key());return M[0]||(L.length?L[S.rot++%L.length]:null)}
- function step(){const x=pick();if(x)return play(x);stopAll();$('pnow').textContent='A fila acabou. Peçam mais músicas ou votem em uma lista.'}
- async function play(x){const k=++qk;halt();playing=x;held=false;$('pstop').hidden=$('pnext').hidden=false;$('pnow').textContent='Carregando...';drawPl();
-  try{const id=await find(x);if(k!==qk)return;if(!id){S.done[x.key]=1;$('pnow').textContent='Não achei esta música no YouTube. Indo para a próxima.';setTimeout(()=>k===qk&&step(),1500);return}
-   $('ybox').hidden=false;const p=await ytReady();if(k!==qk)return;yk=k;$('pnow').textContent='Tocando: '+x.t;
+ function pick(){const l=items(),L=l.filter(isL),M=fila(l);return M[0]||(L.length?L[S.rot++%L.length]:null)}
+ function step(){const x=pick();if(x)return play(x);stopAll();$('pnow').textContent='A fila acabou. Escolha mais músicas.';pl()}
+ async function play(x){const k=++qk;halt();pv.pause();playing=x;held=false;$('pstop').hidden=$('pnext').hidden=false;$('pnow').textContent='Carregando...';pl();drawPl();
+  try{let id=null;try{id=await find(x)}catch{}if(k!==qk)return;if(!id){await trecho(x,k);return}
+   $('ybox').hidden=false;const p=await ytReady();if(k!==qk)return;yk=k;$('pnow').textContent='Tocando: '+x.t+(isL(x)?'':', '+x.a);
    if(isL(x)){x.at=S.pos[x.id]||0;p.loadPlaylist({list:id,listType:'playlist',index:x.at})}else isList(id)?p.loadPlaylist({list:id,listType:'playlist'}):p.loadVideoById(id);
    if(!$('v-jogo').hidden)hold()}
-  catch(e){if(k!==qk)return;if(e.message==='busca'){S.done[x.key]=1;$('pnow').textContent='A busca no YouTube falhou. Confira a chave ou cole o link do pedido.';setTimeout(()=>k===qk&&step(),3000)}else{stopAll();$('pnow').textContent='O YouTube não carregou. Confira a internet e toque de novo.'}}}
- function stopAll(){qk++;yk=0;playing=null;held=false;try{ytp?.stopVideo()}catch{}$('ybox').hidden=$('pnext').hidden=$('pstop').hidden=true;$('pnow').textContent='';drawPl()}
- function hold(){if(playing&&yk===qk&&!held){held=true;try{ytp.pauseVideo()}catch{}}}
- function unhold(){if(held){held=false;try{ytp.playVideo()}catch{}}}
- $('pall').onclick=()=>{errs=0;const l=items();if(!l.some(isL)&&l.every(x=>S.done[x.key]))S.done={};if(!l.some(x=>full(x)||key())){$('pnow').textContent='Os pedidos ainda estão sem link do YouTube. Cole um link ou vote em uma lista.';return}step()};
+  catch(e){if(k!==qk)return;if(e.message!=='yt'){S.done[x.key]=1;$('pnow').textContent='Esta música não tocou. Indo para a próxima.';setTimeout(()=>k===qk&&step(),2000)}else{stopAll();$('pnow').textContent='O YouTube não carregou. Confira a internet e toque de novo.'}}}
+ const pv=new Audio();pv.onended=()=>{if(playing&&yk===qk)ended()};pv.onerror=()=>{if(playing&&yk===qk&&pv.src)ended()};
+ function trecho(x,k){return deezer('track/'+x.id).then(async d=>{if(k!==qk)return;if(!safe(d.preview))throw Error('sem');$('ybox').hidden=true;try{ytp?.stopVideo()}catch{}yk=k;pv.src=d.preview;await pv.play();if(k===qk)$('pnow').textContent='Tocando (trecho): '+x.t+', '+x.a})}
+ function stopAll(){qk++;yk=0;playing=null;held=false;pv.pause();try{ytp?.stopVideo()}catch{}$('ybox').hidden=$('pnext').hidden=$('pstop').hidden=true;$('pnow').textContent='';pl();drawPl()}
+ function hold(){if(playing&&yk===qk&&!held){held=true;const t=!$('ybox').hidden;if(t)try{ytp.pauseVideo()}catch{}else pv.pause()}}
+ function unhold(){if(held){held=false;if(!$('ybox').hidden)try{ytp.playVideo()}catch{}else pv.play().catch(()=>{})}}
+ $('pall').onclick=()=>{errs=0;const l=items();if(!l.some(isL)&&l.every(x=>S.done[x.key]))S.done={};step()};
+ const addHost=it=>{const L=S.lists.host??={n:'anfitrião',ts:0,l:[]},k=it.k+it.id;delete S.hide[k];if(L.l.some(x=>x.k===it.k&&x.id===it.id)){if(S.done[k]){delete S.done[k];S.arr[k]=++S.n}}else{L.l.push(it);arrive(it)}keep();drawPl()};
+ telaMusicas({q:$('mq'),chips:$('mchips'),list:$('mlist'),st:$('mst'),acoes:it=>{const b=h('button',{className:'go',textContent:'Tocar'}),f=h('button',{textContent:'Pôr na fila'});
+  b.onclick=()=>{addHost(it);errs=0;play({...it,key:it.k+it.id,who:['anfitrião']});scrollTo({top:0,behavior:'smooth'})};f.onclick=()=>{addHost(it);f.textContent='Na fila';setTimeout(()=>f.textContent='Pôr na fila',2500)};return[b,f]}});
  $('pnext').onclick=()=>ended();$('pstop').onclick=stopAll;
  $('yf').onsubmit=async e=>{e.preventDefault();const id=ytId($('yq').value);if(!id){$('ys').textContent='Este link não parece ser do YouTube.';return}$('ys').textContent='Adicionando...';const it=await ytItem(id);if(!S.lists.host?.l.some(x=>x.id===id))hostToggle(it);delete S.hide['y'+id];delete S.done['y'+id];keep();drawPl();$('yq').value='';$('ys').textContent='Adicionado.'};
  const kst=()=>$('ks').textContent=key()?'Chave salva neste aparelho.':'';kst();
@@ -2622,7 +2636,7 @@ function host(){
  $('prt').onclick=()=>print();
  $('reset').onclick=()=>{const b=$('reset');if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Toque de novo para apagar tudo';setTimeout(()=>{delete b.dataset.ok;b.textContent='Apagar tudo e começar outra festa'},4000);return}
   halt();stopAll();{const gs=new Set([...Object.keys(S.people),...Object.keys(S.lists)].filter(g=>g!=='host')),old=rede;rede=null;old?.then(async x=>{await Promise.all([...gs].map(g=>x.limpa(g)));x.fecha()},()=>{})}S=fresh();S.lists={};S.hide={};S.yt={};S.arr={};S.n=0;keep();qr();listen();draw();drawPl();show('qr')};
- qr();draw();drawPl();show('qr');listen();addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+ qr();draw();drawPl();show('mus');listen();addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 }
 }
 </script>
