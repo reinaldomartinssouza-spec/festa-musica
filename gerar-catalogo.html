@@ -2,7 +2,7 @@
 <p id="st">Lendo...</p><div id="p"></div><pre id="o"></pre>
 <script>
 const L={F:'PLxFfose56AjeiCZ9CbR45uC43RjhMphd6',S:'PL0ao6cotJFFUgKFlnkidAO7S5pWXQtiLB',M:'PL1Y6V8MUlDe7g8Zg72yz5N0AZMU7H7JBL',P:'PLxFfose56Ajc-S7tKiy5O3bjkn87Q8_eE',R:'PL_bKAgO9uCN2XT_2uqn6EjIRhdU_i3-o0',A:'PLJn4hP4ODKFzEXV7-g-Ch1Buq8u7_gj9c',B:'PLJn4hP4ODKFw4hfMqtO-s_35UtS-IghWY',I:'PLBB13F295B0C02A30'};
-const st=document.getElementById('st'),out=document.getElementById('o'),only=location.hash.slice(1),MAX=45;let pl,cued;
+const st=document.getElementById('st'),out=document.getElementById('o'),only=location.hash.slice(1),MAX=40;if(only.length>8){for(const k in L)delete L[k];L[only]=only}let pl,cued;
 const limpa=t=>t.replace(/\s*[\(\[][^\)\]]*(clipe|oficial|official|video|vídeo|ao vivo|dvd|lyric|hd|remaster|audio|áudio|live|visualizer)[^\)\]]*[\)\]]/gi,'').replace(/[#|｜].*$/,'').replace(/\s+/g,' ').trim().slice(0,58);
 const ids=l=>new Promise(ok=>{const t=setTimeout(()=>ok(pl.getPlaylist()||[]),15000);cued=()=>{clearTimeout(t);setTimeout(()=>ok(pl.getPlaylist()||[]),700)};pl.cuePlaylist({list:l,listType:'playlist'})});
 window.onYouTubeIframeAPIReady=()=>{pl=new YT.Player('p',{events:{onReady:go,onStateChange:e=>{if(e.data===5)cued?.()}}})};
