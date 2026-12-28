@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>De quem é a música?</title>
-<meta name="theme-color" content="#ffc928">
+<meta name="theme-color" content="#0a1140">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>if(!location.hash.startsWith("#c="))document.write('<link rel="manifest" href="manifest.webmanifest">')</script>
@@ -41,8 +41,37 @@ nav button[aria-pressed=true],#k-m[aria-pressed=true],#k-y[aria-pressed=true]{ba
 .warn{background:var(--ink);color:#fff;border-radius:16px;padding:14px 18px;margin:14px 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
+<style>
+/* Clima de Ano-Novo: noite da virada, dourado e fogos */
+:root{--gold:#ffd25e;--night:#0a1140;--cream:#fff6dc}
+html{background:var(--night) linear-gradient(#050926,#111b5a 70%,#2a1c5e) fixed}
+html body{background:none;color:var(--cream)}
+html h1{color:var(--gold)}
+html .panel,html #qr,html .chip,html #names span,html input,html button,html .btn{color:var(--ink)}
+html .go,html #dots [aria-current=true]{color:#fff}
+html button,html .btn{border-color:var(--gold)}
+html .panel button,html .panel .btn{border-color:var(--ink)}
+html nav button[aria-pressed=true],html .lists button[aria-pressed=true],html #dots .done:not([aria-current=true]),html #guess button[aria-pressed=true]{background:var(--gold);color:var(--night);border-color:var(--gold)}
+html .panel .lists button[aria-pressed=true]{background:var(--night);color:var(--gold);border-color:var(--night)}
+html #guest .list li{border-color:#fff3}html #guest .list small{color:#d5d3ee}
+html #guest .panel .list li{border-color:#1b141622}html #guest .panel .list small{color:#5b4a4e}
+html #count{color:var(--gold)!important}
+html #ps{background:var(--gold)!important;color:var(--night)!important;font-weight:700}
+html #bar{background:#fff3}html #fill{background:var(--gold)}
+html .disc{box-shadow:0 0 0 6px var(--gold),0 0 60px #ffd25e66}
+html .warn{background:#fff;color:var(--ink)}
+html :focus-visible{outline-color:#8ec5ff}html .panel :focus-visible{outline-color:#0057d9}
+#fogos{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}#fogos.frente{z-index:70}
+.virada{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:10px 0 4px}
+.virada p{margin:0;font-weight:500}.virada b{font:400 26px "Bagel Fat One",Rubik,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.virada button{min-height:44px;padding:6px 16px;font-size:15px;background:none;color:var(--gold)}
+#dez{position:fixed;inset:0;z-index:60;display:grid;place-items:center;text-align:center;pointer-events:none;color:var(--gold);background:#050926cc;font:400 min(46vw,60vh)/1 "Bagel Fat One",Rubik,sans-serif}
+#dez.feliz{font-size:min(26vw,34vh);background:#050926ec;white-space:pre-line}
+@media print{html,html body{background:#fff;color:#000}html h1{color:#000}#fogos,#dez{display:none}}
+</style>
 </head>
 <body>
+<canvas id="fogos" aria-hidden="true"></canvas><div id="dez" role="status" hidden></div>
 <div id="host" hidden>
 <style>
 #qrwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;align-items:center}
@@ -56,6 +85,7 @@ nav button[aria-pressed=true],#k-m[aria-pressed=true],#k-y[aria-pressed=true]{ba
 #print{display:none}
 </style>
 <header><h1>De quem é a música?</h1>
+<div class="virada"><p class="falta"></p><button type="button" class="solta">Soltar fogos</button></div>
 <nav><button id="n-mus">Músicas</button><button id="n-lpl">Fila</button><button id="n-br">Brincadeira</button><button id="n-qr">QR code</button></nav><nav id="sub"><button id="n-jogo">Jogar</button><button id="n-lista">Convidados</button><button id="n-placar">Placar</button></nav></header>
 <main>
 <div id="fileWarn" class="warn" hidden>Este arquivo está aberto só neste aparelho. Para o QR code funcionar nos outros celulares, o app precisa estar publicado na internet.</div>
@@ -100,6 +130,7 @@ nav button[aria-pressed=true],#k-m[aria-pressed=true],#k-y[aria-pressed=true]{ba
 
 <div id="guest" hidden><main style="max-width:560px">
 <h1>De quem é a música?</h1>
+<div class="virada"><p class="falta"></p><button type="button" class="solta">Soltar fogos</button></div>
 <label for="gn">Seu nome</label><input id="gn" maxlength="30" autocomplete="given-name">
 <nav><button id="t-p" aria-pressed="true">Músicas</button><button id="t-s" aria-pressed="false">Brincadeira</button></nav>
 <div id="g-pl"><form id="pf"><label for="pq">Buscar música ou cantor</label><input id="pq" type="search" placeholder="Ex.: Evidências, Raça Negra" enterkeyhint="search" autocomplete="off"></form>
@@ -2638,6 +2669,29 @@ function host(){
   halt();stopAll();{const gs=new Set([...Object.keys(S.people),...Object.keys(S.lists)].filter(g=>g!=='host')),old=rede;rede=null;old?.then(async x=>{await Promise.all([...gs].map(g=>x.limpa(g)));x.fecha()},()=>{})}S=fresh();S.lists={};S.hide={};S.yt={};S.arr={};S.n=0;keep();qr();listen();draw();drawPl();show('qr')};
  qr();draw();drawPl();show('mus');listen();addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 }
+}
+</script>
+<script>
+{ /* contagem para a virada e fogos */
+const VIRADA=new Date(2027,0,1).getTime(),dez=document.getElementById('dez'),cv=document.getElementById('fogos'),cx=cv.getContext('2d');
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,CORES=['#ffd25e','#ff5c93','#7fd6ff','#fff6dc','#b79bff'];
+let ps=[],ult=0,prox=0,ate=0,raf=0,W=0,H=0;
+const mede=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};mede();addEventListener('resize',mede);
+const estoura=(x,y,f)=>{const c=CORES[Math.random()*CORES.length|0],n=f?90:50;for(let i=0;i<n;i++){const a=i/n*6.283,v=(f?.19:.11)*(.25+Math.random()*.85);ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,d:1300+Math.random()*700,c})}};
+function quadro(t){const dt=Math.min(40,t-ult||16);ult=t;const festa=t<ate;cx.clearRect(0,0,W,H);
+ if(t>prox){estoura(W*(.08+Math.random()*.84),H*(festa?.1+Math.random()*.5:.05+Math.random()*.25),festa);prox=t+(festa?260+Math.random()*260:2600+Math.random()*2600)}
+ cv.classList.toggle('frente',festa||ps.length>300);ps=ps.filter(p=>(p.t+=dt)<p.d);
+ for(const p of ps){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.985;p.vy=p.vy*.985+.00006*dt;cx.globalAlpha=1-p.t/p.d;cx.fillStyle=p.c;cx.fillRect(p.x-1.5,p.y-1.5,3.5,3.5)}cx.globalAlpha=1;raf=requestAnimationFrame(quadro)}
+const liga=()=>{cancelAnimationFrame(raf);if(!calmo&&!document.hidden){ult=performance.now();raf=requestAnimationFrame(quadro)}};
+document.addEventListener('visibilitychange',liga);liga();
+const festeja=ms=>{ate=performance.now()+ms;prox=0};
+document.querySelectorAll('.solta').forEach(b=>{b.hidden=calmo;b.onclick=()=>festeja(5000)});
+const dois=n=>String(n).padStart(2,'0');let ant='',virou=Date.now()>=VIRADA;
+function conta(){const f=VIRADA-Date.now(),s=Math.ceil(f/1000);let a,b;
+ if(f<=0){a='';b='Feliz 2027!';if(!virou){virou=true;dez.hidden=false;dez.className='feliz';dez.textContent='Feliz\n2027!';festeja(60000);setTimeout(()=>dez.hidden=true,12000)}}
+ else{const d=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60;a='Faltam para 2027: ';b=(d?d+(d===1?' dia ':' dias '):'')+dois(h)+':'+dois(m)+':'+dois(s%60);if(s<=10){dez.hidden=false;dez.className='';dez.textContent=s}}
+ if(a+b!==ant){ant=a+b;document.querySelectorAll('.falta').forEach(e=>{const g=document.createElement('b');g.textContent=b;e.replaceChildren(a,g)})}}
+conta();setInterval(conta,200);
 }
 </script>
 </body></html>
